@@ -12,7 +12,7 @@ Opinionated, minimal project templates, one repository per language, collected h
 | [template-python](https://github.com/Napolitain/template-python) | Python, uv, ruff, ty, pytest | pytest-cov | mutmut |
 | [template-rust](https://github.com/Napolitain/template-rust) | Rust 2024, clippy pedantic, rustfmt | cargo-llvm-cov | |
 | [template-svelte](https://github.com/Napolitain/template-svelte) | Svelte 5, TypeScript, Vite, Tailwind CSS, pnpm, ESLint, Prettier, Playwright | Vitest V8 | |
-| [template-zig](https://github.com/Napolitain/template-zig) | Zig, zig fmt, zig build test | kcov | |
+| [template-zig](https://github.com/Napolitain/template-zig) | Zig, zig fmt, zig build test, Minish, built-in fuzzer | kcov | `tools/mutation.zig` |
 
 Shared conventions: hooks via [prek](https://prek.j178.dev) with every available autofix enabled, 4-space indentation (`.editorconfig`), native CPU builds with LTO and stripping for release where applicable, CI on GitHub Actions (`ubuntu-26.04`), latest compatible tool versions.
 
@@ -63,10 +63,10 @@ mode supported by your template. Each linked README contains runnable commands.
 | [Rust](template-rust/README.md#profile-guided-optimization) | `tools/perf-build baseline` / `pgo -- ./train.sh` | Instrumentation PGO; no stable AutoFDO/Propeller template mode |
 | [Ada](template-ada/README.md#profile-guided-optimization) | `tools/perf-build baseline` / `pgo -- ./train.sh` | GNAT instrumentation; no supplied AutoFDO/Propeller mode |
 | [Go](template-go/README.md#profile-guided-optimization) | Explicit `go build -pgo=off` / `-pgo=cpu.pprof` | Native sampled CPU pprof; no LLVM/Propeller mode |
-| [Zig](template-zig/README.md#profile-guided-optimization) | Release full LTO | No supported Zig-source PGO workflow |
+| [Zig](template-zig/README.md#profile-guided-optimization) | Release full LTO (no LTO on macOS) | No supported Zig-source PGO workflow |
 | [Python](template-python/README.md#profile-guided-optimization), [Svelte](template-svelte/README.md#profile-guided-optimization) | Normal app builds | No application PGO/Propeller build mode |
 
-C++, Rust and Zig release builds retain full/fat LTO; Ada retains GCC LTO
+C++, Rust and Zig release builds retain full/fat LTO (Zig: except on macOS); Ada retains GCC LTO
 (`-flto=auto` selects parallelism, not ThinLTO). LTO does not itself provide PGO.
 The helpers require an executable workload driver, called with the training binary
 as its last argument. In `train.sh`, run `"$1"` with your application's realistic
