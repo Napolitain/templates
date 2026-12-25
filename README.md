@@ -16,6 +16,10 @@ Opinionated, minimal project templates, one repository per language, collected h
 
 Shared conventions: hooks via [prek](https://prek.j178.dev) with every available autofix enabled, 4-space indentation (`.editorconfig`), native CPU builds with LTO and stripping for release where applicable, CI on GitHub Actions (`ubuntu-26.04`), latest compatible tool versions.
 
+Each template keeps project records in `docs/`: `decisions.md` (what was decided, why and
+how firmly), `architecture.html` and `security.html`, with animated Canvas 2D diagrams. The
+pages need no build or network; open them from a checkout, because GitHub shows HTML as source.
+
 To start a project, use a template directly (`gh repo create my-app --template Napolitain/template-go`), not this repository.
 
 Each template includes an optional Nix development shell using

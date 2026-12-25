@@ -17,6 +17,10 @@ from that template do not inherit this parent repository.
   corresponding parent gitlink updates with any collection documentation.
   Advance only the intended gitlinks. When publishing, make the referenced
   template commits available before publishing the parent commit.
+- Each template keeps its own `docs/decisions.md`, `docs/architecture.html` and
+  `docs/security.html`; follow its Project Records Policy. When the user decides
+  something for all templates, record it in each one. Keep `docs/assets/` identical
+  across templates; lint and format it in `template-svelte`.
 - This collection has no aggregate build or test runner. Validate changed
   templates using their own gates. For collection documentation, verify links,
   commands, policy consistency and `git diff --check`.
@@ -42,6 +46,10 @@ document compatibility constraints. Respect the existing pinned environment for
 routine work; keep dependency upgrades intentional and include the relevant lock
 files. Clarify consequential library choices or missing constraints with the user
 before adopting them.
+
+Usually prefer lower-level APIs, or ones low-level enough for the task: they tend to
+be more powerful and flexible. At the start of each project, ask the user which level
+of abstraction they want.
 
 ## Verification Policy
 
