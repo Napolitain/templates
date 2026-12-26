@@ -26,3 +26,7 @@
 	path = template-svelte
 	url = https://github.com/Napolitain/template-svelte
 	branch = main
+[submodule "template-desktop"]
+	path = template-desktop
+	url = https://github.com/Napolitain/template-desktop
+	branch = main

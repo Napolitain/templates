@@ -1,6 +1,7 @@
 # Repository Instructions
 
-This repository collects seven independent language templates as Git submodules.
+This repository collects eight independent templates as Git submodules: seven for
+languages and one for desktop apps.
 Each template's `AGENTS.md` must remain self-contained because projects created
 from that template do not inherit this parent repository.
 
@@ -10,7 +11,7 @@ from that template do not inherit this parent repository.
   Initialize missing checkouts with `git submodule update --init --recursive`.
 - Read the affected template's `AGENTS.md`, README, `prek.toml` and CI workflow.
   Run its commands from that template's root.
-- Apply shared policy changes consistently across all seven `AGENTS.md` files,
+- Apply shared policy changes consistently across all eight `AGENTS.md` files,
   retaining language-specific commands and constraints. Keep each template usable
   independently; do not require files or tools from a sibling or parent checkout.
 - Commit each changed template in its own repository first, then commit the

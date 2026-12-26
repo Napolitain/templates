@@ -2,19 +2,20 @@
 
 See [AGENTS.md](AGENTS.md) for the working, verification, performance and commit policies.
 
-Opinionated, minimal project templates, one repository per language, collected here as git submodules.
+Opinionated, minimal project templates, one repository per language plus one for desktop apps, collected here as git submodules.
 
 | Template | Stack | Coverage | Mutation testing |
 |---|---|---|---|
 | [template-ada](https://github.com/Napolitain/template-ada) | Ada 2022 + SPARK (gnatprove), Alire, GNAT, AUnit, GNATformat | GNATcoverage | |
 | [template-cpp](https://github.com/Napolitain/template-cpp) | C++26, clang, CMake presets, FetchContent, GoogleTest, clang-tidy, cppcheck | llvm-cov | |
+| [template-desktop](https://github.com/Napolitain/template-desktop) | Desktop apps: shared Rust core with native macOS (AppKit), KDE Plasma (Qt 6) and Windows (Win32) apps, signed automatic updates | cargo-llvm-cov, llvm-cov | cargo-mutants (shared core) |
 | [template-go](https://github.com/Napolitain/template-go) | Go, gofumpt, go vet, golangci-lint, deadcode | go test -cover | gremlins |
 | [template-python](https://github.com/Napolitain/template-python) | Python, uv, ruff, ty, pytest | pytest-cov | mutmut |
 | [template-rust](https://github.com/Napolitain/template-rust) | Rust 2024, clippy pedantic, rustfmt | cargo-llvm-cov | |
 | [template-svelte](https://github.com/Napolitain/template-svelte) | Svelte 5, TypeScript, Vite, Tailwind CSS, pnpm, ESLint, Prettier, Playwright | Vitest V8 | |
 | [template-zig](https://github.com/Napolitain/template-zig) | Zig, zig fmt, zig build test, Minish, built-in fuzzer | kcov | `tools/mutation.zig` |
 
-Shared conventions: hooks via [prek](https://prek.j178.dev) with every available autofix enabled, 4-space indentation (`.editorconfig`), native CPU builds with LTO and stripping for release where applicable, CI on GitHub Actions (`ubuntu-26.04`), latest compatible tool versions.
+Shared conventions: hooks via [prek](https://prek.j178.dev) with every available autofix enabled, 4-space indentation (`.editorconfig`), native CPU builds with LTO and stripping for release where applicable (`template-desktop` targets a portable CPU, because it builds apps for other computers), CI on GitHub Actions (`ubuntu-26.04`), latest compatible tool versions.
 
 Each template keeps project records in `docs/`: `decisions.md` (what was decided, why and
 how firmly), `architecture.html` and `security.html`, with animated Canvas 2D diagrams. The
@@ -44,6 +45,7 @@ require refactoring. Algorithms differ between tools, so scores are not directly
 | Go | `cyclop`: 10 | `gocognit`: 15 |
 | Python | Ruff `C901`: 10 | Not provided by Ruff |
 | Rust | No separate Clippy rule | Clippy `cognitive_complexity`: 15 (Clippy-specific heuristic) |
+| Desktop | No separate Clippy rule | Clippy `cognitive_complexity`: 15 for Rust; clang-tidy: 15 for the KDE app; Objective-C++ is not measured |
 | C++ | No configured gate | clang-tidy `readability-function-cognitive-complexity`: 15 |
 | Svelte / TypeScript | ESLint `complexity`: 10 | SonarJS `cognitive-complexity`: 15 (script functions, not template markup) |
 | Ada / Zig | Not configured in the current toolchains | Not configured in the current toolchains |
@@ -68,7 +70,7 @@ mode supported by your template. Each linked README contains runnable commands.
 | [Ada](template-ada/README.md#profile-guided-optimization) | `tools/perf-build baseline` / `pgo -- ./train.sh` | GNAT instrumentation; no supplied AutoFDO/Propeller mode |
 | [Go](template-go/README.md#profile-guided-optimization) | Explicit `go build -pgo=off` / `-pgo=cpu.pprof` | Native sampled CPU pprof; no LLVM/Propeller mode |
 | [Zig](template-zig/README.md#profile-guided-optimization) | Release full LTO (no LTO on macOS) | No supported Zig-source PGO workflow |
-| [Python](template-python/README.md#profile-guided-optimization), [Svelte](template-svelte/README.md#profile-guided-optimization) | Normal app builds | No application PGO/Propeller build mode |
+| [Python](template-python/README.md#profile-guided-optimization), [Svelte](template-svelte/README.md#profile-guided-optimization), [Desktop](template-desktop/README.md) | Normal app builds | No application PGO/Propeller build mode |
 
 C++, Rust and Zig release builds retain full/fat LTO (Zig: except on macOS); Ada retains GCC LTO
 (`-flto=auto` selects parallelism, not ThinLTO). LTO does not itself provide PGO.
