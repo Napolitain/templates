@@ -23,6 +23,40 @@ pages need no build or network; open them from a checkout, because GitHub shows 
 
 To start a project, use a template directly (`gh repo create my-app --template Napolitain/template-go`), not this repository.
 
+## Application permissions
+
+Give up unnecessary permissions early, inside the application. Each template
+owns its policy. Developers can edit it or remove the startup call. This limits
+what a compromised dependency can do after setup. Build scripts, earlier
+initialization, open descriptors and data already in memory remain exposed.
+
+**Landlock is on by default for Linux applications. Seccomp is opt-in.** The
+five greeting CLIs keep inherited output and ask Landlock to deny new file
+access, program execution and supported TCP and UDP operations. Go requires
+Landlock ABI 8 to cover existing threads. Both Go build modes work without cgo.
+KDE only requests a TCP bind restriction from ABI 4 so settings, desktop
+integration and signed updates keep working.
+
+| Template | Where to edit the policy | How to opt in to seccomp |
+|---|---|---|
+| Ada | `src/linux/security.adb` and `src/seccomp/filters.adb` | `-XAPP_SECCOMP=true` |
+| C++ | `src/permissions.cpp` | `-DAPP_SECCOMP=ON` |
+| Desktop (KDE) | `linux/Permissions.cpp` | `-DAPP_SECCOMP=ON` |
+| Go | `internal/security/permissions_linux.go` and `tools/seccomp/main.go` | `-tags seccomp` |
+| Python | `src/template/security.py` | `apply_restrictions(seccomp=True)` |
+| Rust | `src/security.rs` | `--features seccomp` |
+| Svelte | Review browser permissions in `docs/security.html` | Browser only |
+| Zig | `security/permissions.zig` | `-Dseccomp=true` |
+
+Python leaves the interpreter unchanged until the host calls
+`apply_restrictions()`. Rust uses the Landlock maintainers’ safe crate. The
+other native policies use direct syscalls. Optional filters use libseccomp.
+Each template's README covers its build requirements. If the kernel lacks a
+protection, startup continues with the working layers. Set
+`TEMPLATE_SECURITY_DIAGNOSTICS=1` for a report on stderr.
+
+## Development environments
+
 Each template includes an optional Nix development shell using
 `github:NixOS/nixpkgs/nixpkgs-unstable`. Installing tools directly on NixOS remains
 supported; Nix is not required by the hooks or CI. From a template directory:
