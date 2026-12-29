@@ -35,7 +35,24 @@ Both ask about visual direction, motion and scale, including full-screen canvas
 rendering and WebGL 2 when useful. The [graphics guide](template-front/README.md#graphics)
 explains when to use each technique. Each repository contains its own example and tests.
 
+Both aim for **100/100** in Lighthouse Performance, Accessibility, Best Practices
+and Search Engine Optimization. After setup, run `pnpm lighthouse` for mobile or
+`pnpm lighthouse --desktop` for desktop. Each optional audit builds the site and
+summarizes three runs. See the [Front](template-front/README.md#web-performance)
+and [Svelte](template-svelte/README.md#web-performance) metric guides for how
+to compare lab results with real visits. Scores do not block pushes.
+
 ## Application permissions
+
+### Browser apps
+
+Review access to page data, devices and network services. Keep secrets out of
+the public build. [Front](template-front/docs/security.html#permissions) embeds
+a Content Security Policy in its production HTML.
+[Svelte](template-svelte/docs/security.html#permissions) leaves that policy to
+the hosting server. Both use text rendering for user input.
+
+### Native applications and command-line tools
 
 Give up unnecessary permissions early, inside the application. Each template
 owns its policy. Developers can edit it or remove the startup call. This limits
@@ -54,11 +71,9 @@ integration and signed updates keep working.
 | Ada | `src/linux/security.adb` and `src/seccomp/filters.adb` | `-XAPP_SECCOMP=true` |
 | C++ | `src/permissions.cpp` | `-DAPP_SECCOMP=ON` |
 | Desktop (KDE) | `linux/Permissions.cpp` | `-DAPP_SECCOMP=ON` |
-| Front | Production browser policy in `vite.config.ts` and remaining access in `docs/security.html` | Browser only |
 | Go | `internal/security/permissions_linux.go` and `tools/seccomp/main.go` | `-tags seccomp` |
 | Python | `src/template/security.py` | `apply_restrictions(seccomp=True)` |
 | Rust | `src/security.rs` | `--features seccomp` |
-| Svelte | Review browser permissions in `docs/security.html` | Browser only |
 | Zig | `security/permissions.zig` | `-Dseccomp=true` |
 
 Python leaves the interpreter unchanged until the host calls
@@ -118,7 +133,7 @@ mode supported by your template. Each linked README contains runnable commands.
 | [Ada](template-ada/README.md#profile-guided-optimization) | `tools/perf-build baseline` / `pgo -- ./train.sh` | GNAT instrumentation; no supplied AutoFDO/Propeller mode |
 | [Go](template-go/README.md#profile-guided-optimization) | Explicit `go build -pgo=off` / `-pgo=cpu.pprof` | Native sampled CPU pprof; no LLVM/Propeller mode |
 | [Zig](template-zig/README.md#profile-guided-optimization) | Release full LTO (no LTO on macOS) | No supported Zig-source PGO workflow |
-| [Python](template-python/README.md#profile-guided-optimization), [Front](template-front/README.md#profile-guided-optimization), [Svelte](template-svelte/README.md#profile-guided-optimization), [Desktop](template-desktop/README.md) | Normal app builds | No application PGO/Propeller build mode |
+| [Python](template-python/README.md#profile-guided-optimization), [Desktop](template-desktop/README.md) | Normal app builds | No application PGO/Propeller build mode |
 
 C++, Rust and Zig release builds retain full/fat LTO (Zig: except on macOS); Ada retains GCC LTO
 (`-flto=auto` selects parallelism, not ThinLTO). LTO does not itself provide PGO.

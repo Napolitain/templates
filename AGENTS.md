@@ -66,6 +66,10 @@ of abstraction they want.
 
 ## Application Security Policy
 
+For browser templates, review access to page data, devices and network services,
+how input is rendered and where the Content Security Policy is set. Keep native
+process restrictions confined to templates that control a host process.
+
 Design applications and CLIs to give up unnecessary permissions by default.
 Review which files, network connections, devices and subprocesses each feature
 and dependency needs. Keep restrictions easy to extend, change or remove.
@@ -108,6 +112,11 @@ limitations; distinguish static review, local tests, builds, CI and runtime proo
 Never report an unrun check as passing.
 
 ## Performance Policy
+
+For frontends, follow each starter's web performance guide. Aim for 100/100 in
+Lighthouse Performance, Accessibility, Best Practices and Search Engine
+Optimization. Keep the audits optional. Check real interactions and animation
+frame times separately. Keep native compiler guidance out of browser starters.
 
 Treat performance as part of design, alongside correctness and maintainability.
 Consider algorithmic cost, allocations, data layout, I/O, concurrency, dependency
