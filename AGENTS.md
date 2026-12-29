@@ -17,7 +17,11 @@ from that template do not inherit this parent repository.
 - For frontend work, ask the user about visual style, interaction, motion and scale.
   Both `template-front` and `template-svelte` support rich interfaces using SVG,
   animations, Canvas 2D and WebGL, including full-screen canvas rendering.
-  Keep the visual design guidance in both templates self-contained.
+  Ask about performance budgets and agree on targets per project and device.
+  Review the running page and screenshots from phone to ultrawide. Keep the
+  guidance self-contained. Require Chromium and accessibility checks. Keep
+  extra browsers, screenshot comparisons and performance measurements local
+  and optional. Use distinct test ports for each project.
 - Commit each changed template in its own repository first, then commit the
   corresponding parent gitlink updates with any collection documentation.
   Advance only the intended gitlinks. When publishing, make the referenced

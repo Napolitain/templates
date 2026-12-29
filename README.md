@@ -13,7 +13,7 @@ Nine independent project templates for languages, frontends and desktop apps, co
 | [template-go](https://github.com/Napolitain/template-go) | Go, gofumpt, go vet, golangci-lint, deadcode | go test -cover | gremlins |
 | [template-python](https://github.com/Napolitain/template-python) | Python, uv, ruff, ty, pytest | pytest-cov | mutmut |
 | [template-rust](https://github.com/Napolitain/template-rust) | Rust 2024, clippy pedantic, rustfmt | cargo-llvm-cov | |
-| [template-svelte](https://github.com/Napolitain/template-svelte) | Svelte 5, TypeScript, Vite, Tailwind CSS, pnpm, ESLint, Prettier, Playwright | Vitest V8 | |
+| [template-svelte](https://github.com/Napolitain/template-svelte) | Svelte 5, TypeScript, Vite, Tailwind CSS, pnpm, ESLint, Prettier, Playwright and axe | Vitest V8 | |
 | [template-zig](https://github.com/Napolitain/template-zig) | Zig, zig fmt, zig build test, Minish, built-in fuzzer | kcov | `tools/mutation.zig` |
 
 Shared conventions: hooks via [prek](https://prek.j178.dev) with every available autofix enabled, 4-space indentation (`.editorconfig`), native CPU builds with LTO and stripping for release where applicable (`template-desktop` targets a portable CPU, because it builds apps for other computers), CI on GitHub Actions (`ubuntu-26.04`), latest compatible tool versions.
@@ -34,6 +34,22 @@ Both show the same postcard with a static SVG and optional Canvas 2D reflections
 Both ask about visual direction, motion and scale, including full-screen canvas
 rendering and WebGL 2 when useful. The [graphics guide](template-front/README.md#graphics)
 explains when to use each technique. Each repository contains its own example and tests.
+
+Review the running page and screenshots from phone to ultrawide. Agree on
+performance budgets per project and device. Chromium tests with axe accessibility
+checks run before push and in continuous integration. These additional commands
+are optional and local to each starter.
+
+| Command | What it covers |
+|---|---|
+| `pnpm test:engines` | Chromium, Firefox and WebKit with touch, resize and high pixel density |
+| `pnpm test:visual` | Four layouts compared with reviewed screenshots for the current platform |
+| `pnpm measure` | Script and image bytes, First Contentful Paint, JavaScript memory and animation timing |
+
+See the [Front](template-front/README.md#browser-coverage) and
+[Svelte](template-svelte/README.md#browser-coverage) guides for extra browser
+downloads and screenshot setup. The included references are for macOS.
+Browser tests use separate ports, 4181 for Front and 4182 for Svelte.
 
 Both aim for **100/100** in Lighthouse Performance, Accessibility, Best Practices
 and Search Engine Optimization. After setup, run `pnpm lighthouse` for mobile or
