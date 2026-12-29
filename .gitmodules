@@ -30,3 +30,7 @@
 	path = template-desktop
 	url = https://github.com/Napolitain/template-desktop
 	branch = main
+[submodule "template-front"]
+	path = template-front
+	url = https://github.com/Napolitain/template-front
+	branch = main

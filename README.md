@@ -2,13 +2,14 @@
 
 See [AGENTS.md](AGENTS.md) for the working, verification, performance and commit policies.
 
-Opinionated, minimal project templates, one repository per language plus one for desktop apps, collected here as git submodules.
+Nine independent project templates for languages, frontends and desktop apps, collected here as Git submodules.
 
 | Template | Stack | Coverage | Mutation testing |
 |---|---|---|---|
 | [template-ada](https://github.com/Napolitain/template-ada) | Ada 2022 + SPARK (gnatprove), Alire, GNAT, AUnit, GNATformat | GNATcoverage | |
 | [template-cpp](https://github.com/Napolitain/template-cpp) | C++26, clang, CMake presets, FetchContent, GoogleTest, clang-tidy, cppcheck | llvm-cov | |
 | [template-desktop](https://github.com/Napolitain/template-desktop) | Desktop apps: shared Rust core with native macOS (AppKit), KDE Plasma (Qt 6) and Windows (Win32) apps, signed automatic updates | cargo-llvm-cov, llvm-cov | cargo-mutants (shared core) |
+| [template-front](https://github.com/Napolitain/template-front) | HTML, CSS, Tailwind, TypeScript, Vite, pnpm, ESLint, HTML-validate, Stylelint, Prettier, Playwright and axe | Vitest V8 | |
 | [template-go](https://github.com/Napolitain/template-go) | Go, gofumpt, go vet, golangci-lint, deadcode | go test -cover | gremlins |
 | [template-python](https://github.com/Napolitain/template-python) | Python, uv, ruff, ty, pytest | pytest-cov | mutmut |
 | [template-rust](https://github.com/Napolitain/template-rust) | Rust 2024, clippy pedantic, rustfmt | cargo-llvm-cov | |
@@ -22,6 +23,17 @@ how firmly), `architecture.html` and `security.html`, with animated Canvas 2D di
 pages need no build or network; open them from a checkout, because GitHub shows HTML as source.
 
 To start a project, use a template directly (`gh repo create my-app --template Napolitain/template-go`), not this repository.
+
+## Choose a frontend
+
+Start with [template-front](template-front/README.md) for plain HTML and direct
+control over the DOM. Choose [template-svelte](template-svelte/README.md) when
+reactive components help keep multiple views and controls in sync.
+
+Both show the same postcard with a static SVG and optional Canvas 2D reflections.
+Both ask about visual direction, motion and scale, including full-screen canvas
+rendering and WebGL 2 when useful. The [graphics guide](template-front/README.md#graphics)
+explains when to use each technique. Each repository contains its own example and tests.
 
 ## Application permissions
 
@@ -42,6 +54,7 @@ integration and signed updates keep working.
 | Ada | `src/linux/security.adb` and `src/seccomp/filters.adb` | `-XAPP_SECCOMP=true` |
 | C++ | `src/permissions.cpp` | `-DAPP_SECCOMP=ON` |
 | Desktop (KDE) | `linux/Permissions.cpp` | `-DAPP_SECCOMP=ON` |
+| Front | Production browser policy in `vite.config.ts` and remaining access in `docs/security.html` | Browser only |
 | Go | `internal/security/permissions_linux.go` and `tools/seccomp/main.go` | `-tags seccomp` |
 | Python | `src/template/security.py` | `apply_restrictions(seccomp=True)` |
 | Rust | `src/security.rs` | `--features seccomp` |
@@ -81,6 +94,7 @@ require refactoring. Algorithms differ between tools, so scores are not directly
 | Rust | No separate Clippy rule | Clippy `cognitive_complexity`: 15 (Clippy-specific heuristic) |
 | Desktop | No separate Clippy rule | Clippy `cognitive_complexity`: 15 for Rust; clang-tidy: 15 for the KDE app; Objective-C++ is not measured |
 | C++ | No configured gate | clang-tidy `readability-function-cognitive-complexity`: 15 |
+| Front / TypeScript | ESLint `complexity`: 10 | SonarJS `cognitive-complexity`: 15 |
 | Svelte / TypeScript | ESLint `complexity`: 10 | SonarJS `cognitive-complexity`: 15 (script functions, not template markup) |
 | Ada / Zig | Not configured in the current toolchains | Not configured in the current toolchains |
 
@@ -104,7 +118,7 @@ mode supported by your template. Each linked README contains runnable commands.
 | [Ada](template-ada/README.md#profile-guided-optimization) | `tools/perf-build baseline` / `pgo -- ./train.sh` | GNAT instrumentation; no supplied AutoFDO/Propeller mode |
 | [Go](template-go/README.md#profile-guided-optimization) | Explicit `go build -pgo=off` / `-pgo=cpu.pprof` | Native sampled CPU pprof; no LLVM/Propeller mode |
 | [Zig](template-zig/README.md#profile-guided-optimization) | Release full LTO (no LTO on macOS) | No supported Zig-source PGO workflow |
-| [Python](template-python/README.md#profile-guided-optimization), [Svelte](template-svelte/README.md#profile-guided-optimization), [Desktop](template-desktop/README.md) | Normal app builds | No application PGO/Propeller build mode |
+| [Python](template-python/README.md#profile-guided-optimization), [Front](template-front/README.md#profile-guided-optimization), [Svelte](template-svelte/README.md#profile-guided-optimization), [Desktop](template-desktop/README.md) | Normal app builds | No application PGO/Propeller build mode |
 
 C++, Rust and Zig release builds retain full/fat LTO (Zig: except on macOS); Ada retains GCC LTO
 (`-flto=auto` selects parallelism, not ThinLTO). LTO does not itself provide PGO.

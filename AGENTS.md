@@ -1,7 +1,7 @@
 # Repository Instructions
 
-This repository collects eight independent templates as Git submodules: seven for
-languages and one for desktop apps.
+This repository collects nine independent templates as Git submodules. Six are
+language starters, two are frontend starters and one is for desktop apps.
 Each template's `AGENTS.md` must remain self-contained because projects created
 from that template do not inherit this parent repository.
 
@@ -11,9 +11,13 @@ from that template do not inherit this parent repository.
   Initialize missing checkouts with `git submodule update --init --recursive`.
 - Read the affected template's `AGENTS.md`, README, `prek.toml` and CI workflow.
   Run its commands from that template's root.
-- Apply shared policy changes consistently across all eight `AGENTS.md` files,
+- Apply shared policy changes consistently across all nine `AGENTS.md` files,
   retaining language-specific commands and constraints. Keep each template usable
   independently; do not require files or tools from a sibling or parent checkout.
+- For frontend work, ask the user about visual style, interaction, motion and scale.
+  Both `template-front` and `template-svelte` support rich interfaces using SVG,
+  animations, Canvas 2D and WebGL, including full-screen canvas rendering.
+  Keep the visual design guidance in both templates self-contained.
 - Commit each changed template in its own repository first, then commit the
   corresponding parent gitlink updates with any collection documentation.
   Advance only the intended gitlinks. When publishing, make the referenced
