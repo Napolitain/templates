@@ -34,3 +34,7 @@
 	path = template-front
 	url = https://github.com/Napolitain/template-front
 	branch = main
+[submodule "template-node"]
+	path = template-node
+	url = https://github.com/Napolitain/template-node
+	branch = main

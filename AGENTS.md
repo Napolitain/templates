@@ -1,6 +1,6 @@
 # Repository Instructions
 
-This repository collects nine independent templates as Git submodules. Six are
+This repository collects ten independent templates as Git submodules. Seven are
 language starters, two are frontend starters and one is for desktop apps.
 Each template's `AGENTS.md` must remain self-contained because projects created
 from that template do not inherit this parent repository.
@@ -11,7 +11,7 @@ from that template do not inherit this parent repository.
   Initialize missing checkouts with `git submodule update --init --recursive`.
 - Read the affected template's `AGENTS.md`, README, `prek.toml` and CI workflow.
   Run its commands from that template's root.
-- Apply shared policy changes consistently across all nine `AGENTS.md` files,
+- Apply shared policy changes consistently across all ten `AGENTS.md` files,
   retaining language-specific commands and constraints. Keep each template usable
   independently; do not require files or tools from a sibling or parent checkout.
 - For frontend work, ask the user about visual style, interaction, motion and scale.

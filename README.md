@@ -2,7 +2,7 @@
 
 See [AGENTS.md](AGENTS.md) for the working, verification, performance and commit policies.
 
-Nine independent project templates for languages, frontends and desktop apps, collected here as Git submodules.
+Ten independent project templates for languages, frontends and desktop apps, collected here as Git submodules.
 
 | Template | Stack | Coverage | Mutation testing |
 |---|---|---|---|
@@ -11,6 +11,7 @@ Nine independent project templates for languages, frontends and desktop apps, co
 | [template-desktop](https://github.com/Napolitain/template-desktop) | Desktop apps: shared Rust core with native macOS (AppKit), KDE Plasma (Qt 6) and Windows (Win32) apps, signed automatic updates | cargo-llvm-cov, llvm-cov | cargo-mutants (shared core) |
 | [template-front](https://github.com/Napolitain/template-front) | HTML, CSS, Tailwind, TypeScript, Vite, pnpm, ESLint, HTML-validate, Stylelint, Prettier, Playwright and axe | Vitest V8 | |
 | [template-go](https://github.com/Napolitain/template-go) | Go, gofumpt, go vet, golangci-lint, deadcode | go test -cover | gremlins |
+| [template-node](https://github.com/Napolitain/template-node) | Node.js command-line programs: TypeScript, pnpm, ESLint, Prettier, fast-check | Vitest V8 | |
 | [template-python](https://github.com/Napolitain/template-python) | Python, uv, ruff, ty, pytest | pytest-cov | mutmut |
 | [template-rust](https://github.com/Napolitain/template-rust) | Rust 2024, clippy pedantic, rustfmt | cargo-llvm-cov | |
 | [template-svelte](https://github.com/Napolitain/template-svelte) | Svelte 5, TypeScript, Vite, Tailwind CSS, pnpm, ESLint, Prettier, Playwright and axe | Vitest V8 | |
@@ -92,6 +93,10 @@ integration and signed updates keep working.
 | Rust | `src/security.rs` | `--features seccomp` |
 | Zig | `security/permissions.zig` | `-Dseccomp=true` |
 
+[Node](template-node/README.md#permissions) has no direct access to Landlock. Its CLI starts
+itself again under Node's own permission model, on every platform. Edit `grants` in
+`src/cli.ts`.
+
 Python leaves the interpreter unchanged until the host calls
 `apply_restrictions()`. Rust uses the Landlock maintainers’ safe crate. The
 other native policies use direct syscalls. Optional filters use libseccomp.
@@ -125,7 +130,7 @@ require refactoring. Algorithms differ between tools, so scores are not directly
 | Rust | No separate Clippy rule | Clippy `cognitive_complexity`: 15 (Clippy-specific heuristic) |
 | Desktop | No separate Clippy rule | Clippy `cognitive_complexity`: 15 for Rust; clang-tidy: 15 for the KDE app; Objective-C++ is not measured |
 | C++ | No configured gate | clang-tidy `readability-function-cognitive-complexity`: 15 |
-| Front / TypeScript | ESLint `complexity`: 10 | SonarJS `cognitive-complexity`: 15 |
+| Front and Node / TypeScript | ESLint `complexity`: 10 | SonarJS `cognitive-complexity`: 15 |
 | Svelte / TypeScript | ESLint `complexity`: 10 | SonarJS `cognitive-complexity`: 15 (script functions, not template markup) |
 | Ada / Zig | Not configured in the current toolchains | Not configured in the current toolchains |
 
@@ -149,7 +154,7 @@ mode supported by your template. Each linked README contains runnable commands.
 | [Ada](template-ada/README.md#profile-guided-optimization) | `tools/perf-build baseline` / `pgo -- ./train.sh` | GNAT instrumentation; no supplied AutoFDO/Propeller mode |
 | [Go](template-go/README.md#profile-guided-optimization) | Explicit `go build -pgo=off` / `-pgo=cpu.pprof` | Native sampled CPU pprof; no LLVM/Propeller mode |
 | [Zig](template-zig/README.md#profile-guided-optimization) | Release full LTO (no LTO on macOS) | No supported Zig-source PGO workflow |
-| [Python](template-python/README.md#profile-guided-optimization), [Desktop](template-desktop/README.md) | Normal app builds | No application PGO/Propeller build mode |
+| [Python](template-python/README.md#profile-guided-optimization), [Desktop](template-desktop/README.md), [Node](template-node/README.md) | Normal app builds | No application PGO/Propeller build mode |
 
 C++, Rust and Zig release builds retain full/fat LTO (Zig: except on macOS); Ada retains GCC LTO
 (`-flto=auto` selects parallelism, not ThinLTO). LTO does not itself provide PGO.
