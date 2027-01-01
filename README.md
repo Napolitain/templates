@@ -9,12 +9,12 @@ Ten independent project templates for languages, frontends and desktop apps, col
 | [template-ada](https://github.com/Napolitain/template-ada) | Ada 2022 + SPARK (gnatprove), Alire, GNAT, AUnit, GNATformat | GNATcoverage | |
 | [template-cpp](https://github.com/Napolitain/template-cpp) | C++26, clang, CMake presets, FetchContent, GoogleTest, clang-tidy, cppcheck | llvm-cov | |
 | [template-desktop](https://github.com/Napolitain/template-desktop) | Desktop apps: shared Rust core with native macOS (AppKit), KDE Plasma (Qt 6) and Windows (Win32) apps, signed automatic updates | cargo-llvm-cov, llvm-cov | cargo-mutants (shared core) |
-| [template-front](https://github.com/Napolitain/template-front) | HTML, CSS, Tailwind, TypeScript, Vite, pnpm, ESLint, HTML-validate, Stylelint, Prettier, Playwright and axe | Vitest V8 | |
+| [template-front](https://github.com/Napolitain/template-front) | HTML, CSS, Tailwind, TypeScript, Vite, pnpm, ESLint, HTML-validate, Stylelint, Prettier, Playwright and axe | Vitest V8 | StrykerJS (optional, not installed) |
 | [template-go](https://github.com/Napolitain/template-go) | Go, gofumpt, go vet, golangci-lint, deadcode | go test -cover | gremlins |
-| [template-node](https://github.com/Napolitain/template-node) | Node.js command-line programs with TypeScript, Vite, pnpm, ESLint, Prettier and fast-check | Vitest V8 | |
+| [template-node](https://github.com/Napolitain/template-node) | Node.js command-line programs with TypeScript, Vite, pnpm, ESLint, Prettier and fast-check | Vitest V8 | StrykerJS (optional, not installed) |
 | [template-python](https://github.com/Napolitain/template-python) | Python, uv, ruff, ty, pytest | pytest-cov | mutmut |
 | [template-rust](https://github.com/Napolitain/template-rust) | Rust 2024, clippy pedantic, rustfmt | cargo-llvm-cov | |
-| [template-svelte](https://github.com/Napolitain/template-svelte) | Svelte 5, TypeScript, Vite, Tailwind CSS, pnpm, ESLint, Prettier, Playwright and axe | Vitest V8 | |
+| [template-svelte](https://github.com/Napolitain/template-svelte) | Svelte 5, TypeScript, Vite, Tailwind CSS, pnpm, ESLint, Prettier, Playwright and axe | Vitest V8 | StrykerJS (optional, not installed) |
 | [template-zig](https://github.com/Napolitain/template-zig) | Zig, zig fmt, zig build test, Minish, built-in fuzzer | kcov | `tools/mutation.zig` |
 
 Shared conventions: hooks via [prek](https://prek.j178.dev) with every available autofix enabled, 4-space indentation (`.editorconfig`), native CPU builds with LTO and stripping for release where applicable (`template-desktop` targets a portable CPU, because it builds apps for other computers), CI on GitHub Actions (`ubuntu-26.04`), latest compatible tool versions.
